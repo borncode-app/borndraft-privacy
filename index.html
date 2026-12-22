@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — BornDraft by BornCode</title>
+<meta name="description" content="BornDraft privacy policy. On-device draft assistant with no data collection or network transmission.">
+<style>
+  :root {
+    --bg: #0B0D12;
+    --panel: #15181E;
+    --panel-2: #1B1F27;
+    --border: #2C3442;
+    --text: #F3F6FB;
+    --muted: #AAB5C7;
+    --faint: #8490A3;
+    --blue: #86A9FF;
+    --blue-soft: #233454;
+    --rose: #F07D97;
+    --mint: #6BD6A6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, "Noto Sans Thai", sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(900px 520px at 90% -10%, rgba(134, 169, 255, .14), transparent 60%),
+      radial-gradient(760px 480px at 0% 32%, rgba(183, 63, 89, .12), transparent 62%),
+      linear-gradient(180deg, #080A0E 0%, var(--bg) 45%, #0E1117 100%);
+    min-height: 100vh;
+    line-height: 1.65;
+  }
+  a { color: var(--blue); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 22px 72px; }
+  header.top { display: flex; align-items: center; gap: 14px; padding: 8px 0 28px; }
+  header.top img { width: 54px; height: 54px; border-radius: 14px; border: 1px solid var(--border); }
+  .brand { font-weight: 700; font-size: 20px; letter-spacing: .2px; }
+  .brand small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+  .hero { padding: 12px 0 28px; }
+  .eyebrow { color: var(--blue); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08; margin: 12px 0 14px; letter-spacing: -.02em; }
+  .lede { color: var(--muted); font-size: 18px; max-width: 720px; margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chip { border: 1px solid var(--border); background: rgba(27, 31, 39, .8); color: var(--muted); border-radius: 999px; padding: 6px 12px; font-size: 13px; }
+  .layout { display: grid; grid-template-columns: 230px 1fr; gap: 28px; align-items: start; }
+  nav.toc {
+    position: sticky; top: 20px; background: rgba(21, 24, 30, .82); border: 1px solid var(--border);
+    border-radius: 20px; padding: 16px; font-size: 14px;
+  }
+  nav.toc strong { display: block; color: var(--text); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+  nav.toc a { display: block; color: var(--muted); text-decoration: none; padding: 5px 0; }
+  nav.toc a:hover { color: var(--blue); }
+  main section {
+    background: rgba(27, 31, 39, .78); border: 1px solid var(--border); border-radius: 22px;
+    padding: 22px 24px; margin-bottom: 16px; scroll-margin-top: 18px;
+  }
+  h2 { margin: 0 0 10px; font-size: 22px; letter-spacing: -.01em; }
+  h3 { margin: 18px 0 6px; font-size: 16px; color: var(--text); }
+  p, li { color: var(--muted); font-size: 15.5px; }
+  p { margin: 8px 0; }
+  ul { margin: 8px 0 8px 20px; padding: 0; }
+  li { margin: 6px 0; }
+  strong { color: var(--text); }
+  .callout {
+    border: 1px solid rgba(134, 169, 255, .35); background: rgba(35, 52, 84, .45);
+    border-radius: 16px; padding: 14px 16px; margin: 12px 0;
+  }
+  .callout p { color: var(--text); margin: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14.5px; }
+  th, td { border-bottom: 1px solid var(--border); text-align: left; padding: 10px 8px; vertical-align: top; }
+  th { color: var(--text); font-weight: 600; }
+  td { color: var(--muted); }
+  footer { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--faint); font-size: 13px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.toc { position: static; }
+    main section { padding: 18px; }
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    tr { border-bottom: 1px solid var(--border); padding: 8px 0; }
+    td { border: 0; padding: 4px 0; }
+    td::before { content: attr(data-label) ": "; color: var(--text); font-weight: 600; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="assets/icon-512.png" alt="BornDraft app icon">
+    <div class="brand">BornDraft <small>by BornCode</small></div>
+  </header>
+
+  <div class="hero">
+    <div class="eyebrow">Privacy Policy</div>
+    <h1>Your draft stays on your device.</h1>
+    <p class="lede">BornDraft is an on-device draft assistant for Mobile Legends: Bang Bang. It processes draft screen frames locally in memory and does not send your screen, settings, or personal data over the internet.</p>
+    <div class="meta">
+      <span class="chip">Effective: December 22, 2026</span>
+      <span class="chip">Developer: BornCode</span>
+      <span class="chip">Contact: contact@borncode.app</span>
+      <span class="chip">No account · No ads · No analytics</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <strong>Contents</strong>
+      <a href="#summary">1. Summary</a>
+      <a href="#data">2. Data we process</a>
+      <a href="#permissions">3. Permissions</a>
+      <a href="#storage">4. Local storage</a>
+      <a href="#sharing">5. Sharing and third parties</a>
+      <a href="#retention">6. Retention and deletion</a>
+      <a href="#children">7. Children</a>
+      <a href="#security">8. Security</a>
+      <a href="#changes">9. Changes</a>
+      <a href="#contact">10. Contact</a>
+    </nav>
+
+    <main>
+      <section id="summary">
+        <h2>1. Summary</h2>
+        <div class="callout"><p><strong>BornDraft does not collect or share personal data.</strong> The app has no internet permission and no account system. Screen frames are used transiently on-device only while you have screen capture turned on.</p></div>
+        <p>This policy explains what BornDraft accesses on your device, why those permissions are needed, and how you stay in control. It applies to the BornDraft Android app published by BornCode under the application ID <strong>app.borncode.borndraft</strong>.</p>
+      </section>
+
+      <section id="data">
+        <h2>2. Data we process</h2>
+        <h3>Draft screen frames</h3>
+        <p>After you explicitly confirm Android's screen-sharing prompt, BornDraft receives screen frames through Android's MediaProjection API. Frames are processed in memory on your device to detect the draft HUD, recognise locked hero portraits, read role icons, and locate the yellow outline around your player row. The app uses only the draft HUD regions for recognition.</p>
+        <p>Frames are not saved as images or video, are not transmitted off the device, and are discarded when capture stops or the app closes. BornDraft does not observe gameplay after the draft ends; capture stops when the VS screen is detected or when you tap Stop capture.</p>
+        <h3>Settings and preferences</h3>
+        <p>Your hero pool choices, manual frame calibration, background-permission confirmation, and any hero-slot templates you create by teaching a slot are stored only in the app's private storage on your device.</p>
+        <h3>What we do not collect</h3>
+        <ul>
+          <li>No account, name, email address, phone number, contacts, location, or advertising ID.</li>
+          <li>No analytics, crash reporting, telemetry, or usage tracking.</li>
+          <li>No screen recordings, screenshots, keystrokes, or clipboard contents.</li>
+          <li>No payment or purchase information.</li>
+        </ul>
+      </section>
+
+      <section id="permissions">
+        <h2>3. Permissions and why they are needed</h2>
+        <table>
+          <thead><tr><th>Permission</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Permission">Display over other apps</td><td data-label="Purpose">Shows the BornDraft recommendation panel and the small round active badge over the game. You can turn it off in Android Settings at any time.</td></tr>
+            <tr><td data-label="Permission">Screen capture (MediaProjection)</td><td data-label="Purpose">Reads the draft screen while you are in the draft. Android asks for your confirmation whenever capture starts; BornDraft cannot start capture without it.</td></tr>
+            <tr><td data-label="Permission">Background usage / battery optimization exemption</td><td data-label="Purpose">Helps Android keep the capture session alive while the game is in the foreground. Used only while capture is active.</td></tr>
+            <tr><td data-label="Permission">Notifications</td><td data-label="Purpose">Shows the ongoing capture notification with a Stop action, so you can see when BornDraft is running and stop it quickly.</td></tr>
+            <tr><td data-label="Permission">Query for Mobile Legends package</td><td data-label="Purpose">Opens Mobile Legends: Bang Bang automatically after you confirm screen capture. The app does not inspect other installed apps.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="storage">
+        <h2>4. Local storage</h2>
+        <p>BornDraft stores app preferences in Android SharedPreferences and small helper data in its private app directory. This includes hero-pool selections, manual calibration values, background-permission confirmation, and optional hero-slot templates that you create while using the overlay's teaching feature. This data stays on your device and is removed when you clear the app's storage or uninstall the app.</p>
+      </section>
+
+      <section id="sharing">
+        <h2>5. Sharing and third parties</h2>
+        <p>BornDraft does not sell, rent, share, or transmit personal data. The app includes no advertising SDKs, analytics SDKs, or third-party tracking libraries and requests no internet permission.</p>
+        <p>Hero lane information and matchup data are bundled with the app at build time from the public Rone Arena API. The app does not contact Rone Arena or any other service at runtime. Hero portraits, hero names, Mobile Legends: Bang Bang and related marks belong to their respective owners. BornDraft is an unofficial companion app and is not affiliated with or endorsed by Moonton.</p>
+      </section>
+
+      <section id="retention">
+        <h2>6. Retention and deletion</h2>
+        <p>BornDraft does not operate servers or maintain user accounts, so there is no server-side data to retain or delete. Local preferences and templates remain on your device until you clear the app's storage or uninstall BornDraft. You can also reset hero-pool selections with the <strong>Select all</strong> button in the app. For privacy questions or deletion requests, contact <a href="mailto:contact@borncode.app">contact@borncode.app</a>.</p>
+      </section>
+
+      <section id="children">
+        <h2>7. Children</h2>
+        <p>BornDraft is a utility for players and is not directed to children under 13. We do not knowingly collect personal information from children. Because the app does not collect personal data, there is no child profile or personal information stored by BornCode.</p>
+      </section>
+
+      <section id="security">
+        <h2>8. Security</h2>
+        <p>Screen frames and settings stay within the app's sandbox on your device. The app does not transmit data because it has no network permission. No method of electronic storage is completely secure, but we minimise risk by not collecting or storing personal data on any server. You control screen capture and overlay permissions through Android Settings.</p>
+      </section>
+
+      <section id="changes">
+        <h2>9. Changes to this policy</h2>
+        <p>We may update this policy if BornDraft's features or legal requirements change. The effective date at the top of this page will be revised when we do. Material changes will be reflected in the app or on this page before they take effect.</p>
+      </section>
+
+      <section id="contact">
+        <h2>10. Contact</h2>
+        <p>BornCode develops BornDraft. Questions about privacy or this policy can be sent to <a href="mailto:contact@borncode.app">contact@borncode.app</a> or visit <a href="https://borncode.app">borncode.app</a>.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>© 2026 BornCode · BornDraft Privacy Policy</span>
+    <span>Data from Rone Arena API. Game data © Moonton.</span>
+  </footer>
+</div>
+</body>
+</html>
