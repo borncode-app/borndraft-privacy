@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — BornDraft by BornCode</title>
-<meta name="description" content="BornDraft privacy policy. On-device draft assistant with no data collection or network transmission.">
+<meta name="description" content="BornDraft privacy policy. On-device draft assistant with no data collection; downloads public matchup data from BornCode's mirror.">
 <style>
   :root {
     --bg: #0B0D12;
@@ -95,9 +95,9 @@
   <div class="hero">
     <div class="eyebrow">Privacy Policy</div>
     <h1>Your draft stays on your device.</h1>
-    <p class="lede">BornDraft is an on-device draft assistant for Mobile Legends: Bang Bang. It processes draft screen frames locally in memory and does not send your screen, settings, or personal data over the internet.</p>
+    <p class="lede">BornDraft is an on-device draft assistant for Mobile Legends: Bang Bang. It processes draft screen frames locally in memory and does not send your screen, settings, or personal data over the internet. The app's only network request downloads public hero matchup statistics from BornCode's data mirror.</p>
     <div class="meta">
-      <span class="chip">Effective: December 22, 2026</span>
+      <span class="chip">Effective: December 26, 2026</span>
       <span class="chip">Developer: BornCode</span>
       <span class="chip">Contact: contact@borncode.app</span>
       <span class="chip">No account · No ads · No analytics</span>
@@ -122,7 +122,7 @@
     <main>
       <section id="summary">
         <h2>1. Summary</h2>
-        <div class="callout"><p><strong>BornDraft does not collect or share personal data.</strong> The app has no internet permission and no account system. Screen frames are used transiently on-device only while you have screen capture turned on.</p></div>
+        <div class="callout"><p><strong>BornDraft does not collect or share personal data.</strong> The app has no account system. Screen frames are used transiently on-device only while you have screen capture turned on and are never transmitted. BornDraft's only network request is an HTTPS download of public hero matchup statistics from BornCode's data mirror at <strong>data.borncode.app</strong> (hosted on Cloudflare R2), checked at most once every 24 hours.</p></div>
         <p>This policy explains what BornDraft accesses on your device, why those permissions are needed, and how you stay in control. It applies to the BornDraft Android app published by BornCode under the application ID <strong>app.borncode.borndraft</strong>.</p>
       </section>
 
@@ -130,7 +130,10 @@
         <h2>2. Data we process</h2>
         <h3>Draft screen frames</h3>
         <p>After you explicitly confirm Android's screen-sharing prompt, BornDraft receives screen frames through Android's MediaProjection API. Frames are processed in memory on your device to detect the draft HUD, recognise locked hero portraits, read role icons, and locate the yellow outline around your player row. The app uses only the draft HUD regions for recognition.</p>
-        <p>Frames are not saved as images or video, are not transmitted off the device, and are discarded when capture stops or the app closes. BornDraft does not observe gameplay after the draft ends; capture stops when the VS screen is detected or when you tap Stop capture.</p>
+        <p>Frames are not saved as images or video, are not transmitted off the device, and are discarded when capture stops or the app closes. BornDraft does not observe gameplay after the draft ends; capture stops when the VS screen is detected, 10 seconds after all ten picks are seen, or when you tap Stop capture.</p>
+        <h3>Matchup data updates</h3>
+        <p>BornDraft periodically downloads public hero matchup statistics (derived from the Rone Arena API) from BornCode's static data mirror at <strong>data.borncode.app</strong>, which is hosted on Cloudflare R2. The app checks for updated data at most once every 24 hours when it is opened, downloads only files that have changed, verifies each file's size and SHA-256 checksum, and stores the verified files in its private app storage. If a download fails or no network connection is available, the app keeps using its previous verified data or the data bundled with the app.</p>
+        <p>These requests contain no account information, advertising ID, draft data, or settings. Like any HTTPS request, they are handled by Cloudflare's servers, which may process standard request information such as your IP address, the app's User-Agent string (which includes the app version), and the time and path of the request in server logs. BornCode does not use this information to identify you and does not maintain a server-side user database.</p>
         <h3>Settings and preferences</h3>
         <p>Your hero pool choices, manual frame calibration, background-permission confirmation, and any hero-slot templates you create by teaching a slot are stored only in the app's private storage on your device.</p>
         <h3>What we do not collect</h3>
@@ -147,6 +150,7 @@
         <table>
           <thead><tr><th>Permission</th><th>Purpose</th></tr></thead>
           <tbody>
+            <tr><td data-label="Permission">Internet (<strong>INTERNET</strong>)</td><td data-label="Purpose">Normal permission granted at install. Used only to download public hero matchup statistics from BornCode's data mirror at data.borncode.app so recommendations use updated data. No account, personal data, or screen frames are sent. The app keeps working from bundled data when no connection is available.</td></tr>
             <tr><td data-label="Permission">Display over other apps</td><td data-label="Purpose">Shows the BornDraft recommendation panel and the small round active badge over the game. You can turn it off in Android Settings at any time.</td></tr>
             <tr><td data-label="Permission">Screen capture (MediaProjection)</td><td data-label="Purpose">Reads the draft screen while you are in the draft. Android asks for your confirmation whenever capture starts; BornDraft cannot start capture without it.</td></tr>
             <tr><td data-label="Permission">Background usage / battery optimization exemption</td><td data-label="Purpose">Helps Android keep the capture session alive while the game is in the foreground. Used only while capture is active.</td></tr>
@@ -158,18 +162,18 @@
 
       <section id="storage">
         <h2>4. Local storage</h2>
-        <p>BornDraft stores app preferences in Android SharedPreferences and small helper data in its private app directory. This includes hero-pool selections, manual calibration values, background-permission confirmation, and optional hero-slot templates that you create while using the overlay's teaching feature. This data stays on your device and is removed when you clear the app's storage or uninstall the app.</p>
+        <p>BornDraft stores app preferences in Android SharedPreferences and small helper data in its private app directory. This includes hero-pool selections, manual calibration values, background-permission confirmation, optional hero-slot templates that you create while using the overlay's teaching feature, and verified public matchup statistics downloaded from data.borncode.app. This data stays on your device and is removed when you clear the app's storage or uninstall the app.</p>
       </section>
 
       <section id="sharing">
         <h2>5. Sharing and third parties</h2>
-        <p>BornDraft does not sell, rent, share, or transmit personal data. The app includes no advertising SDKs, analytics SDKs, or third-party tracking libraries and requests no internet permission.</p>
-        <p>Hero lane information and matchup data are bundled with the app at build time from the public Rone Arena API. The app does not contact Rone Arena or any other service at runtime. Hero portraits, hero names, Mobile Legends: Bang Bang and related marks belong to their respective owners. BornDraft is an unofficial companion app and is not affiliated with or endorsed by Moonton.</p>
+        <p>BornDraft does not sell, rent, share, or transmit personal data. The app includes no advertising SDKs, analytics SDKs, or third-party tracking libraries. The app declares the Android <strong>INTERNET</strong> permission solely to download public matchup statistics from BornCode's data mirror at data.borncode.app, which is served through Cloudflare R2. As with any HTTPS request, Cloudflare may process standard request metadata such as IP address, User-Agent, and request time in access logs; BornCode does not use this metadata to identify users.</p>
+        <p>Hero lane information and baseline matchup data are bundled with the app at build time from the public Rone Arena API. Updated matchup snapshots are published from that public API to BornCode's own static mirror at data.borncode.app and downloaded by the app; the app does not contact Rone Arena directly at runtime. Hero portraits, hero names, Mobile Legends: Bang Bang and related marks belong to their respective owners. BornDraft is an unofficial companion app and is not affiliated with or endorsed by Moonton.</p>
       </section>
 
       <section id="retention">
         <h2>6. Retention and deletion</h2>
-        <p>BornDraft does not operate servers or maintain user accounts, so there is no server-side data to retain or delete. Local preferences and templates remain on your device until you clear the app's storage or uninstall BornDraft. You can also reset hero-pool selections with the <strong>Select all</strong> button in the app. For privacy questions or deletion requests, contact <a href="mailto:contact@borncode.app">contact@borncode.app</a>.</p>
+        <p>BornDraft does not maintain user accounts or store user data on any server, so there is no server-side user data to retain or delete. The data mirror at data.borncode.app is a static public file host and does not receive or store account, draft, or preference data. Local preferences, templates, and downloaded matchup files remain on your device until you clear the app's storage or uninstall BornDraft. You can also reset hero-pool selections with the <strong>Select all</strong> button in the app. For privacy questions or deletion requests, contact <a href="mailto:contact@borncode.app">contact@borncode.app</a>.</p>
       </section>
 
       <section id="children">
@@ -179,7 +183,7 @@
 
       <section id="security">
         <h2>8. Security</h2>
-        <p>Screen frames and settings stay within the app's sandbox on your device. The app does not transmit data because it has no network permission. No method of electronic storage is completely secure, but we minimise risk by not collecting or storing personal data on any server. You control screen capture and overlay permissions through Android Settings.</p>
+        <p>Screen frames and settings stay within the app's sandbox on your device and are not transmitted. Matchup downloads use HTTPS, and each downloaded file is verified by size and SHA-256 checksum before the app replaces its local cache; if verification fails, the previous verified cache or bundled data stays in use. No method of electronic storage is completely secure, but we minimise risk by not collecting or storing personal data on any server. You control screen capture and overlay permissions through Android Settings.</p>
       </section>
 
       <section id="changes">
